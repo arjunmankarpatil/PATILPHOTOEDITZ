@@ -1,0 +1,15 @@
+{
+  "name": "PixelPWA — Photo Editor",
+  "short_name": "PixelPWA",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iNyIgc3R5bGU9ImZpbGw6I2Y3Zjc2MDsiLz48dGV4dCB4PSI4IiB5PSIyMyIgc3R5bGU9ImZpbGw6I2ZmOyBmb250LXNpemU6MTBweDsgZm9udC1mYW1pbHk6QXJpYWw7Ij5QPC90ZXh0Pjwvc3ZnPg==",
+      "sizes": "40x40",
+      "type": "image/svg+xml"
+    }
+  ]
+}

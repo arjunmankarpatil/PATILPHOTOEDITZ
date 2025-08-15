@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PixelPWA — Photo Editor (with Layers & Brush)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#111827" />
+</head>
+<body>
+  <header>
+    <h1>PixelPWA — Photo Editor</h1>
+    <div class="header-actions">
+      <input id="file-input" type="file" accept="image/*" style="display:none" />
+      <button id="open-btn">Open</button>
+      <button id="undo-btn" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="redo-btn" title="Redo (Ctrl+Y)">Redo</button>
+      <button id="export-btn">Export</button>
+      <button id="install-btn" hidden>Install</button>
+    </div>
+  </header>
+
+  <main>
+    <aside class="tools">
+      <section>
+        <h3>Transform</h3>
+        <div class="row">
+          <button id="crop-mode-btn">Crop</button>
+          <button id="apply-crop-btn" disabled>Apply Crop</button>
+          <button id="cancel-crop-btn" disabled>Cancel</button>
+        </div>
+        <div class="row">
+          <button id="rotate-left-btn">⟲ Rotate</button>
+          <button id="rotate-right-btn">⟳ Rotate</button>
+          <button id="flip-h-btn">Flip H</button>
+          <button id="flip-v-btn">Flip V</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Filters</h3>
+        <label>Brightness <input id="brightness" type="range" min="0" max="200" value="100"></label>
+        <label>Contrast <input id="contrast" type="range" min="0" max="200" value="100"></label>
+        <label>Saturation <input id="saturate" type="range" min="0" max="200" value="100"></label>
+        <label>Blur <input id="blur" type="range" min="0" max="10" value="0" step="0.5"></label>
+        <label>Grayscale <input id="grayscale" type="range" min="0" max="100" value="0"></label>
+        <label>Sepia <input id="sepia" type="range" min="0" max="100" value="0"></label>
+        <button id="reset-filters-btn">Reset</button>
+      </section>
+
+      <section>
+        <h3>Text</h3>
+        <button id="add-text-btn">Add Text</button>
+        <label>Font <select id="font-select">
+          <option value="Arial">Arial</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Courier New">Courier New</option>
+          <option value="Impact">Impact</option>
+        </select></label>
+        <label>Size <input id="text-size" type="number" value="36" min="8" max="200"></label>
+        <label>Color <input id="text-color" type="color" value="#ffffff"></label>
+        <label>Shadow <input id="text-shadow" type="checkbox"></label>
+      </section>
+
+      <section>
+        <h3>Brush</h3>
+        <div class="row">
+          <button id="brush-tool-btn">Brush</button>
+          <button id="erase-tool-btn">Eraser</button>
+        </div>
+        <label>Brush Size <input id="brush-size" type="range" min="1" max="120" value="18"></label>
+        <label>Brush Color <input id="brush-color" type="color" value="#ffffff"></label>
+        <label>Opacity <input id="brush-opacity" type="range" min="0.05" max="1" step="0.05" value="1"></label>
+        <button id="clear-brush-layer">Clear Brush Layer</button>
+      </section>
+
+      <section>
+        <h3>Layer Panel</h3>
+        <div id="layer-panel" class="layer-panel">
+          <!-- Layers inserted here -->
+        </div>
+        <div class="row">
+          <button id="new-layer-btn">New Layer</button>
+          <button id="merge-top-btn">Merge Top ↓</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Layer Actions</h3>
+        <div class="row">
+          <button id="bring-forward">Bring →</button>
+          <button id="send-back">← Send</button>
+          <button id="delete-layer">Delete</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Quick Effects</h3>
+        <button id="vintage">Vintage</button>
+        <button id="b-w">Black & White</button>
+        <button id="high-contrast">High Contrast</button>
+        <button id="soft-glow">Soft Glow</button>
+      </section>
+
+    </aside>
+
+    <section class="workspace">
+      <div class="canvas-wrap">
+        <canvas id="editor-canvas" width="1000" height="700"></canvas>
+        <!-- overlay for crop and text layers -->
+        <div id="overlay" class="overlay"></div>
+        <!-- extra offscreen layers (brush) drawn visually but not merged until export -->
+        <canvas id="brush-canvas" class="brush-canvas"></canvas>
+      </div>
+      <div class="status">
+        <span id="dim-status">No image loaded.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Keyboard: Ctrl/Cmd + Z undo, Ctrl/Cmd + Y redo. PWA install supported.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
