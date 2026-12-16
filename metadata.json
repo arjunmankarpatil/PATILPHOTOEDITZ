@@ -1,0 +1,6 @@
+{
+  "name": "Evopix — 3D Layer Photo Studio",
+  "description": "Interactive 3D landing experience for evopix.in showcasing desktop-grade layer compositing, precision masking, color grading, and frosted glass optics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
